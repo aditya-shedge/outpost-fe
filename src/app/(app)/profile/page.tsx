@@ -296,6 +296,24 @@ export default function ProfilePage() {
               <Icon name="arrow-right" className="w-3 h-3" />
             </Link>
           </div>
+
+          {/* Notifications Card */}
+          <div className="bg-white border border-line p-5 shadow-sm">
+            <h2 className="text-base font-semibold text-ink mb-3 flex items-center gap-2">
+              <Icon name="bell" className="w-4 h-4 text-green" />
+              Notifications
+            </h2>
+            <p className="text-sm text-muted mb-3">
+              Manage your email notification preferences for grants, challenges, and mentors.
+            </p>
+            <Link
+              href="/profile/notifications"
+              className="inline-flex items-center gap-1 text-sm text-green hover:underline"
+            >
+              Manage notification settings
+              <Icon name="arrow-right" className="w-3 h-3" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
