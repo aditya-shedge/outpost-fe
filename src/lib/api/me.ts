@@ -153,4 +153,46 @@ export const meApi = {
   deletePitchDeck: async (): Promise<void> => {
     await api.delete<void>("/api/v1/me/pitch-deck");
   },
+
+  // ============================================
+  // Notification Preferences (OP-088)
+  // Backend: /api/v1/me/notifications
+  // ============================================
+
+  /**
+   * Get notification preferences
+   */
+  getNotificationPreferences: async (): Promise<NotificationPreferences> => {
+    return api.get<NotificationPreferences>("/api/v1/me/notifications");
+  },
+
+  /**
+   * Update notification preferences (partial update)
+   * Only send fields you want to change
+   */
+  updateNotificationPreferences: async (
+    data: NotificationPreferencesUpdate
+  ): Promise<NotificationPreferences> => {
+    return api.patch<NotificationPreferences>("/api/v1/me/notifications", data);
+  },
 };
+
+// ============================================
+// Notification Preferences Types (OP-088)
+// ============================================
+
+export interface NotificationPreferences {
+  grantsEnabled: boolean;
+  challengesEnabled: boolean;
+  mentorsEnabled: boolean;
+  frequency: "IMMEDIATE" | "WEEKLY_DIGEST";
+  unsubscribed: boolean;
+}
+
+export interface NotificationPreferencesUpdate {
+  grantsEnabled?: boolean;
+  challengesEnabled?: boolean;
+  mentorsEnabled?: boolean;
+  frequency?: "IMMEDIATE" | "WEEKLY_DIGEST";
+  unsubscribed?: boolean;
+}
