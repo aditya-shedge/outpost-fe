@@ -79,7 +79,7 @@ describe("ProfilePage", () => {
     render(<ProfilePage />);
 
     await waitFor(() => {
-      expect(screen.getByText("EMAIL")).toBeInTheDocument();
+      expect(screen.getByText("Email & Password")).toBeInTheDocument();
       expect(screen.getByText("GOOGLE")).toBeInTheDocument();
     });
   });
@@ -92,12 +92,19 @@ describe("ProfilePage", () => {
     });
   });
 
-  it("shows security links", async () => {
+  it("shows security settings link", async () => {
     render(<ProfilePage />);
 
     await waitFor(() => {
-      expect(screen.getByRole("link", { name: /change password/i })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: /manage sign-in methods/i })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /manage security settings/i })).toBeInTheDocument();
+    });
+  });
+
+  it("shows notification settings link", async () => {
+    render(<ProfilePage />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("link", { name: /manage notification settings/i })).toBeInTheDocument();
     });
   });
 });
